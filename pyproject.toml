@@ -1,0 +1,16 @@
+[project]
+name = "gemini-chatbot"
+version = "0.1.0"
+description = "Simple terminal chatbot using Google Gemini"
+readme = "README.md"
+requires-python = ">=3.15"
+dependencies = [
+    "google-genai>=3.4.0",
+]
+
+[project.scripts]
+chatbot = "gemini_chatbot.main:main"
+
+[build-system]
+requires = ["uv_build>=0.13.9,<0.14"]
+build-backend = "uv_build"

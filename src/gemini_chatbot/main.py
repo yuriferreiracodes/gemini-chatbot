@@ -1,0 +1,23 @@
+from pprint import pprint
+
+from google import genai
+
+client = genai.Client()  # reads GEMINI_API_KEY from env (.env)
+
+def ask_gemini(prompt: str) -> str:
+    interaction = client.interactions.create(
+        model="gemini-3.5-flash-lite",
+        input=prompt,
+    )
+    return interaction.output_text
+
+
+def main() -> None:
+    while True:
+        user_input = input("Ask something: ")
+        answer = ask_gemini(user_input)
+        pprint(answer)
+
+
+if __name__ == "__main__":
+    main()
