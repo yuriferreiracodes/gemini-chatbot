@@ -14,7 +14,10 @@ def ask_gemini(prompt: str) -> str:
 
 def main() -> None:
     while True:
-        user_input = input("Ask something: ")
+        user_input = input("Ask something or type exit to finish the chat: ")
+        if user_input.strip().lower() == "exit":
+            print("Bye!")
+            break
         answer = ask_gemini(user_input)
         pprint(answer)
 
