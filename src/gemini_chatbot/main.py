@@ -17,7 +17,10 @@ def main() -> None:
     # and sent to Gemini on every question.
     history = ""
     while True:
-        user_input = input("Ask something: ")
+        user_input = input("Ask something or type exit to finish the chat: ")
+        if user_input.strip().lower() == "exit":
+            print("Bye!")
+            break
         history += f"User: {user_input}\n"
         answer = ask_gemini(history)
         history += f"Assistant: {answer}\n"
