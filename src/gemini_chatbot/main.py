@@ -13,9 +13,14 @@ def ask_gemini(prompt: str) -> str:
 
 
 def main() -> None:
+    # Simple memory: the whole conversation is kept in one string
+    # and sent to Gemini on every question.
+    history = ""
     while True:
         user_input = input("Ask something: ")
-        answer = ask_gemini(user_input)
+        history += f"User: {user_input}\n"
+        answer = ask_gemini(history)
+        history += f"Assistant: {answer}\n"
         pprint(answer)
 
 
