@@ -16,3 +16,9 @@ uv sync
 export GEMINI_API_KEY=...
 uv run chatbot
 ```
+
+## Run tests
+
+```bash
+uv run pytest
+```
