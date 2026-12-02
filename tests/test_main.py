@@ -35,9 +35,9 @@ def test_history_is_sent_to_gemini(monkeypatch):
 
     chatbot.main()
 
-    assert prompts[0] == "User: My name is Yuri\n"
+    assert prompts[0] == "User: My name is Yuri"
     assert prompts[1] == (
         "User: My name is Yuri\n"
         "Assistant: Hi Yuri!\n"
-        "User: What is my name?\n"
+        "User: What is my name?"
     )

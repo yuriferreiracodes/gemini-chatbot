@@ -13,17 +13,17 @@ def ask_gemini(prompt: str) -> str:
 
 
 def main() -> None:
-    # Simple memory: the whole conversation is kept in one string
-    # and sent to Gemini on every question.
-    history = ""
+    # Memory: a list where each message is one item.
+    # We send all the messages to Gemini on every question.
+    history: list[str] = []
     while True:
         user_input = input("Ask something or type exit to finish the chat: ")
         if user_input.strip().lower() == "exit":
             print("Bye!")
             break
-        history += f"User: {user_input}\n"
-        answer = ask_gemini(history)
-        history += f"Assistant: {answer}\n"
+        history.append(f"User: {user_input}")
+        answer = ask_gemini("\n".join(history))
+        history.append(f"Assistant: {answer}")
         pprint(answer)
 
 
