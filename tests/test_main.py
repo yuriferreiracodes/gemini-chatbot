@@ -41,3 +41,26 @@ def test_history_is_sent_to_gemini(monkeypatch):
         "Assistant: Hi Yuri!\n"
         "User: What is my name?"
     )
+
+
+def test_old_messages_are_removed(monkeypatch):
+    prompts = []
+
+    def fake_ask_gemini(prompt):
+        prompts.append(prompt)
+        return "OK"
+
+    monkeypatch.setattr(chatbot, "ask_gemini", fake_ask_gemini)
+    fake_inputs(monkeypatch, ["one", "two", "three", "four", "exit"])
+
+    chatbot.main()
+
+    # After 3 questions the memory has 6 messages (more than 5),
+    # so the 2 oldest ("one" and its answer) are removed.
+    assert prompts[3] == (
+        "User: two\n"
+        "Assistant: OK\n"
+        "User: three\n"
+        "Assistant: OK\n"
+        "User: four"
+    )
