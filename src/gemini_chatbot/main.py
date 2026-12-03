@@ -4,6 +4,9 @@ from google import genai
 
 client = genai.Client()  # reads GEMINI_API_KEY from env (.env)
 
+# Sliding window: the most messages we keep in memory.
+MAX_MESSAGES = 5
+
 def ask_gemini(prompt: str) -> str:
     interaction = client.interactions.create(
         model="gemini-3.5-flash-lite",
@@ -24,6 +27,9 @@ def main() -> None:
         history.append(f"User: {user_input}")
         answer = ask_gemini("\n".join(history))
         history.append(f"Assistant: {answer}")
+        # Memory is too long? Remove the 2 oldest messages (1 question + 1 answer).
+        if len(history) > MAX_MESSAGES:
+            history = history[2:]
         pprint(answer)
 
 
